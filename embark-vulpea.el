@@ -221,20 +221,18 @@ each note ID in NODE-IDS passing the chosen directory as the destination."
   "a" #'embark-vulpea-add-tags
   "r" #'embark-vulpea-remove-tags)
 
-(defvar embark-vulpea-note-map
-  (let ((map (make-sparse-keymap)))
-    (set-keymap-parent map embark-general-map)
-    (define-key map (kbd "RET") #'embark-vulpea-visit)
-    (define-key map (kbd "o")   #'embark-vulpea-visit-other-window)
-    (define-key map (kbd "i")   #'embark-vulpea-insert-link)
-    (define-key map (kbd "b")   #'embark-vulpea-find-backlinks)
-    (define-key map (kbd "w")   #'embark-vulpea-copy-id)
-    (define-key map (kbd "W")   #'embark-vulpea-copy-link)
-    (define-key map (kbd "D")   #'embark-vulpea-delete)
-    (define-key map (kbd "t")   embark-vulpea--tag-operations-map)
-    (define-key map (kbd "m")   #'embark-vulpea-move-notes)
-    map)
-  "Keymap for Embark actions on vulpea notes.")
+(defvar-keymap embark-vulpea-note-map
+  :doc "Keymap for Embark actions on vulpea notes."
+  :parent embark-general-map
+  "RET" #'embark-vulpea-visit
+  "o" #'embark-vulpea-visit-other-window
+  "i" #'embark-vulpea-insert-link
+  "b" #'embark-vulpea-find-backlinks
+  "w" #'embark-vulpea-copy-id
+  "W" #'embark-vulpea-copy-link
+  "D" #'embark-vulpea-delete
+  "t" embark-vulpea--tag-operations-map
+  "m" #'embark-vulpea-move-notes)
 
 ;;;; Export
 
